@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>the bank</title>
+</head>
+
+<body>
+    <h1>The bancking system</h1>
+
+    <div class="data">
+
+    </div>
+    <button onclick="checkBel()">checkBelance</button>
+    <button onclick="depo()">deposit</button>
+    <button onclick="widhrow()">widhrow</button>
+    <div class="transaction">
+
+    </div>
+
+    <script>
+        // trasaction functions
+        let balance;
+        
+        function checkBel() {
+            let mob_number_pass = prompt("enter mobile number:")
+            if (mob_number_pass == m_number) {
+                user.checkBelance();
+                document.getElementsByClassName("transaction")[0].innerHTML = "";
+                let bel = document.createElement("h3")
+                bel.innerHTML = `${balance}`;
+                document.getElementsByClassName("transaction")[0].appendChild(bel)
+            }
+            else {
+                document.getElementsByClassName("transaction")[0].innerHTML = "";
+                let bel = document.createElement("h3")
+                balance = "invelid number";
+                bel.innerHTML = `${balance}`;
+                document.getElementsByClassName("transaction")[0].appendChild(bel)
+                console.log("balance")
+            }
+
+        }
+
+        function depo(){
+            let depo_balance=prompt("enter amout of deposit:");
+            user.deposit(depo_balance);
+
+        }
+        function widhrow(){
+             let amout=prompt("enter amout of widhrow:");
+            user.widhrow(amout);
+
+        }
+
+        // get data from url
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let name = urlParams.get("name");
+        let area = urlParams.get("area");
+        let m_number = urlParams.get("m_number");
+        let account_type = urlParams.get("acc_type");
+
+       
+
+
+        let user;
+        class bank {
+            static BankName = "bank of baroda";
+            #balance = 10000;
+            constructor(custemer_id, name, m_number, area, ifsc, accountNumeber) {
+                this.custemer_id = custemer_id;
+                this.name = name;
+                this.m_number = m_number;
+                this.area = area;
+                this.ifsc = ifsc;
+                this.accountNumeber = accountNumeber;
+            }
+            checkBelance() {
+               
+                balance = this.#balance;
+
+            }
+            deposit(deposit) {
+                deposit=Number(deposit);
+                this.#balance += deposit;
+                checkBel();
+            }
+            widhrow(amout)
+            {
+                widhrow=Number(widhrow);
+                this.#balance-=amout;
+                checkBel();
+            }
+
+
+
+        }
+        class seving extends bank {
+            constructor(custemer_id, name, m_number, area, ifsc, accountNumeber) {
+                super(custemer_id, name, m_number, area, ifsc, accountNumeber);
+                this.account_type = "seving";
+            }
+
+        }
+        class current extends bank {
+            constructor(custemer_id, name, m_number, area, ifsc, accountNumeber) {
+                super(custemer_id, name, m_number, area, ifsc, accountNumeber);
+                this.account_type = "current";
+            }
+        }
+        class fixdeposit extends bank {
+            constructor(custemer_id, name, m_number, area, ifsc, accountNumeber) {
+                super(custemer_id, name, m_number, area, ifsc, accountNumeber);
+                this.account_type = "current";
+            }
+        }
+
+
+        // extra veriable
+        let custemer_id = "bob";
+        let idCount = 2025000;
+        accountNumeber = 22000152;
+        let ifceObj = [
+            { area: "bharuchMain", code: "39200bob" },
+            { area: "muktinagar", code: "39299bob" },
+            { area: "sravanchokadi", code: "31100bob" },
+            { area: "collageroad", code: "30009bob" },
+            { area: "zadeswar", code: "38800bob" },]
+
+
+
+        function addAccount(account_type, name, area) {
+            if (account_type == "saving") {
+                custemer_id += idCount;
+                let pin = ifceObj.find(branch => branch.area === area)
+                let ifsc = pin.code;
+                
+                user = new seving(custemer_id, name, m_number, area, ifsc, accountNumeber);
+                idCount++;
+                accountNumeber++;
+                custemer_id = "bob";
+            }
+            else if (account_type == "current") {
+                custemer_id += idCount;
+                let pin = ifceObj.find(branch => branch.area === area)
+                let ifsc = pin.code;
+                console.log(ifsc);
+                user = new current(custemer_id, name, m_number, area, ifsc, accountNumeber);
+                idCount++;
+                accountNumeber++;
+                custemer_id = "bob";
+            }
+
+        }
+
+
+
+
+        addAccount(account_type, name, area);
+        
+       
+
+        // ui
+
+
+        function setData(user) {
+            let ui = document.createElement("div")
+            let data = document.getElementsByClassName("data")[0]
+            ui.innerHTML = `<h4 id="name">name: ${user.name}</h4>
+        <h4 id="m_number">mobile number: ${user.m_number}</h4>
+        <h4 id="branch">branch: ${user.area}</h4>
+        <h4 id="account_type">account type: ${user.account_type}</h4>`;
+
+            data.appendChild(ui);
+
+
+        }
+
+        setData(user)
+
+    </script>
+
+
+</body>
+
+</html>
